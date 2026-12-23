@@ -1,0 +1,19 @@
+# secrets
+.env
+.env.*
+!.env.example
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# node
+node_modules/
+.next/
+# local market data
+data/*
+!data/.gitkeep
+# os / editor
+.DS_Store
+Thumbs.db
+.vscode/
