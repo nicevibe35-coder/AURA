@@ -9,7 +9,6 @@
    ------------------------------------------------------------------ */
 :root {
   --canvas: #f3f5f8;
-  --canvas-grid: rgba(15, 23, 42, 0.055);
   --glow-a: rgba(59, 130, 246, 0.16);
   --glow-b: rgba(16, 185, 129, 0.12);
 
@@ -41,7 +40,6 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --canvas: #06080c;
-  --canvas-grid: rgba(255, 255, 255, 0.045);
   --glow-a: rgba(47, 107, 255, 0.2);
   --glow-b: rgba(16, 185, 129, 0.14);
 
@@ -107,10 +105,7 @@ body {
   background-color: var(--canvas);
   background-image:
     radial-gradient(900px 500px at 8% -8%, var(--glow-a), transparent 60%),
-    radial-gradient(800px 480px at 100% 0%, var(--glow-b), transparent 60%),
-    linear-gradient(var(--canvas-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--canvas-grid) 1px, transparent 1px);
-  background-size: auto, auto, 44px 44px, 44px 44px;
+    radial-gradient(800px 480px at 100% 0%, var(--glow-b), transparent 60%);
   background-attachment: fixed;
   transition: background-color 250ms var(--ease-aura), color 250ms var(--ease-aura);
 }
