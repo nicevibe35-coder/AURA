@@ -19,6 +19,10 @@ class Settings(BaseSettings):
     auth_mode: str = "demo"
     supabase_jwt_secret: str = ""            # for HS256 projects (Supabase Dashboard > Project Settings > API > JWT secret)
     supabase_jwt_audience: str = "authenticated"
+    gemini_api_key: str = ""
+    gemini_model: str = "gemini-2.5-flash"
+    gemini_timeout_seconds: float = 30
+    mt5_terminal_path: str = ""
     # Where uploaded candles (Parquet) and per-user JSON records are kept. Never inside Supabase.
     data_dir: str = "data"
 

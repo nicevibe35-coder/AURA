@@ -1,16 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ConfirmDialog } from "@/components/ui/Dialog";
 import { Input, Segmented, Select, Tabs } from "@/components/ui/Form";
-import { Button, Card, Notice, PageHeader, SectionTitle } from "@/components/ui/primitives";
+import { Button, Card, Notice, PageHeader, SectionTitle, StatusBadge } from "@/components/ui/primitives";
 import { PageSkeleton } from "@/components/ui/States";
 import { useToast } from "@/components/ui/Toast";
 import { useMockLoading } from "@/lib/hooks";
+import { API_URL, useApiStatus } from "@/lib/api";
 import { usePref, writePref } from "@/lib/prefs";
 import { useStore } from "@/lib/store";
 
-type Tab = "profile" | "preferences" | "appearance";
+type Tab = "profile" | "preferences" | "appearance" | "integrations";
 const emailOk = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 
 export default function SettingsPage() {
@@ -25,6 +26,17 @@ export default function SettingsPage() {
   const theme = usePref("aura-theme", "light");
   const density = usePref("aura-density", "comfortable");
   const motion = usePref("aura-motion", "full");
+  const apiStatus = useApiStatus();
+  const [health, setHealth] = useState<{ gemini_configured: boolean; gemini_model: string; environment: string; live_trading_enabled: boolean } | null>(null);
+
+  useEffect(() => {
+    let live = true;
+    fetch(`${API_URL}/health`)
+      .then((response) => response.ok ? response.json() : null)
+      .then((body) => { if (live) setHealth(body); })
+      .catch(() => { if (live) setHealth(null); });
+    return () => { live = false; };
+  }, []);
 
   const profileErrors = {
     displayName: p.displayName.trim().length < 2 ? "Enter at least 2 characters." : "",
@@ -38,7 +50,7 @@ export default function SettingsPage() {
   return (
     <>
       <PageHeader title="Settings" description="Profile, preferences and appearance. Profile and preferences are kept in this session only until accounts are connected (Stage 3 and 8)." />
-      <Tabs tabs={[{ id: "profile", label: "Profile" }, { id: "preferences", label: "Preferences" }, { id: "appearance", label: "Appearance" }]} value={tab} onChange={setTab} />
+      <Tabs tabs={[{ id: "profile", label: "Profile" }, { id: "preferences", label: "Preferences" }, { id: "appearance", label: "Appearance" }, { id: "integrations", label: "Integrations" }]} value={tab} onChange={setTab} />
 
       {tab === "profile" && (
         <Card className="max-w-2xl">
@@ -84,6 +96,30 @@ export default function SettingsPage() {
             <SectionTitle title="Reset" />
             <p className="text-[13px] text-ink-2">Clear saved theme, density and motion choices and reload with the defaults.</p>
             <Button className="mt-3" variant="danger" onClick={() => setConfirmReset(true)}>Reset appearance</Button>
+          </Card>
+        </div>
+      )}
+      {tab === "integrations" && (
+        <div className="max-w-2xl space-y-4">
+          <Card>
+            <SectionTitle title="AURA API" />
+            <dl className="space-y-3 text-[13px]">
+              <div className="flex justify-between gap-4"><dt className="text-ink-3">Connection</dt><dd><StatusBadge status={apiStatus.status === "online" ? "Connected" : apiStatus.status === "checking" ? "Checking" : "Offline"} /></dd></div>
+              <div className="flex justify-between gap-4"><dt className="text-ink-3">Environment</dt><dd className="num">{health?.environment ?? "Unavailable"}</dd></div>
+              <div className="flex justify-between gap-4"><dt className="text-ink-3">Live trading</dt><dd><StatusBadge status={health?.live_trading_enabled ? "Enabled" : "Disabled"} /></dd></div>
+            </dl>
+          </Card>
+          <Card>
+            <SectionTitle title="Gemini" />
+            <dl className="space-y-3 text-[13px]">
+              <div className="flex justify-between gap-4"><dt className="text-ink-3">Server configuration</dt><dd><StatusBadge status={health?.gemini_configured ? "Configured" : "Missing API key"} /></dd></div>
+              <div className="flex justify-between gap-4"><dt className="text-ink-3">Model</dt><dd className="num">{health?.gemini_model ?? "Not reported"}</dd></div>
+            </dl>
+            <Notice tone="info" className="mt-4">Set <span className="num">GEMINI_API_KEY</span> and optionally <span className="num">GEMINI_MODEL</span> in the backend environment, then restart the API. Never add the key to a <span className="num">NEXT_PUBLIC_</span> variable.</Notice>
+          </Card>
+          <Card>
+            <SectionTitle title="Data source status" />
+            <p className="text-[13px] text-ink-2">Historical candle data is uploaded and stored locally in demo mode. Twelve Data and live market feeds are not connected unless separately configured and verified. No live Solana quote is displayed as verified market data.</p>
           </Card>
         </div>
       )}

@@ -11,3 +11,4 @@ pytest>=8.0
 psycopg[binary]
 pyjwt[crypto]
 python-multipart
+MetaTrader5>=5.0.45

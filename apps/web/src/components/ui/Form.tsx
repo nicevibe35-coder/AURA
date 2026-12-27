@@ -45,11 +45,11 @@ export function Select({ label, error, options, className, id, ...props }: Selec
   );
 }
 
-export function Textarea({ label, className, id, ...props }: TextareaHTMLAttributes<HTMLTextAreaElement> & { label: string }) {
+export function Textarea({ label, hint, className, id, ...props }: TextareaHTMLAttributes<HTMLTextAreaElement> & { label: string; hint?: string }) {
   const auto = useId();
   const areaId = id ?? auto;
   return (
-    <Field label={label} htmlFor={areaId} className={className}>
+    <Field label={label} hint={hint} htmlFor={areaId} className={className}>
       <textarea id={areaId} className={clsx(control, "min-h-24 py-2")} {...props} />
     </Field>
   );

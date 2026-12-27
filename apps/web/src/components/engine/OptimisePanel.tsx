@@ -2,6 +2,7 @@
 
 import { FlaskConical } from "lucide-react";
 import { useState } from "react";
+import { AssistantChat } from "@/components/ai/AssistantChat";
 import { Input, Select } from "@/components/ui/Form";
 import { Button, Card, Notice, SectionTitle } from "@/components/ui/primitives";
 import { useToast } from "@/components/ui/Toast";
@@ -65,6 +66,7 @@ export function OptimisePanel() {
         {r && (
           <>
             {r.warnings.map((w) => <Notice key={w} tone="warn">{w}</Notice>)}
+            <AssistantChat initialReportType="optimisation" report={r} />
             <Card>
               <SectionTitle title={`Top parameter sets (${r.combinations_tried} tried)`} />
               <p className="num mb-3 text-xs text-ink-3">Train {r.train_period[0].slice(0, 10)} → {r.train_period[1].slice(0, 10)} · Test {r.test_period[0].slice(0, 10)} → {r.test_period[1].slice(0, 10)}</p>

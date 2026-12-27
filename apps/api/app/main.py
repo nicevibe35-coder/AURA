@@ -8,7 +8,7 @@ from fastapi.responses import JSONResponse
 
 from app.core.config import get_settings
 from app.core.logging import setup_logging
-from app.routers import backtests, data, health, optimisations, paper, strategies, trades, watchlists
+from app.routers import ai, backtests, data, health, mt5, optimisations, paper, strategies, trades, watchlists
 from engine.errors import AuraError
 
 setup_logging()
@@ -50,7 +50,7 @@ def create_app() -> FastAPI:
         return JSONResponse(status_code=500, content={"error": "internal_error", "message": "Something went wrong."})
 
     app.include_router(health.router)
-    for module in (data, strategies, backtests, optimisations, trades, paper, watchlists):
+    for module in (data, strategies, backtests, optimisations, trades, paper, watchlists, ai, mt5):
         app.include_router(module.router)
     return app
 

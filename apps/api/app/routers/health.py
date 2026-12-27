@@ -14,4 +14,6 @@ def health_check() -> HealthResponse:
         app=settings.app_name,
         environment=settings.environment,
         live_trading_enabled=settings.live_trading_enabled,
+        gemini_configured=bool(settings.gemini_api_key),
+        gemini_model=settings.gemini_model,
     )

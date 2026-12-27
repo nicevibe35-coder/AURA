@@ -28,3 +28,4 @@ Browser (Next.js, apps/web)  ──HTTP + Supabase access token──▶  FastAP
 - `engine/broker/interface.py`: `DisabledBroker` raises `LiveTradingDisabledError` for every call. No module imports a broker SDK.
 - Paper trading is a replay over stored candles using the backtest simulator. It has no network access to any market.
 - `LIVE_TRADING_ENABLED` exists only to be reported by `/health`; no code path acts on it.
+- `/api/mt5` is read-only. It returns verified terminal status or an explicit unavailable state and has no order-placement methods.

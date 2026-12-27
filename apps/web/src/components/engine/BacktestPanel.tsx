@@ -2,6 +2,7 @@
 
 import { Play } from "lucide-react";
 import { useMemo, useState } from "react";
+import { AssistantChat } from "@/components/ai/AssistantChat";
 import { ChartCard, EquityChart } from "@/components/charts/charts";
 import { DataTable, type Column } from "@/components/ui/DataTable";
 import { Input } from "@/components/ui/Form";
@@ -117,6 +118,20 @@ function Results({ run }: { run: ApiBacktest }) {
   return (
     <div className="space-y-4">
       <Notice tone="info"><strong>Engine result.</strong> {r.symbol} {r.exec_timeframe}, {r.candle_count.toLocaleString()} candles ({r.data_start.slice(0, 10)} → {r.data_end.slice(0, 10)}). Costs used: spread {r.costs.spread}, slippage {r.costs.slippage}, commission {r.costs.commission_per_lot}/lot.</Notice>
+      <AssistantChat
+        initialReportType="analysis"
+        report={{
+          strategy: { name: run.strategy_name, version: run.strategy_version },
+          symbol: r.symbol,
+          timeframe: r.exec_timeframe,
+          data_start: r.data_start,
+          data_end: r.data_end,
+          candle_count: r.candle_count,
+          costs: r.costs,
+          metrics: m,
+          limitations: r.limitations,
+        }}
+      />
       <section className="grid grid-cols-2 gap-4 md:grid-cols-4">
         <MetricCard real label="Net P&L" value={signedMoney(m.net_pnl, 0)} tone={m.net_pnl >= 0 ? "gain" : "loss"} hint={signedPct(m.return_pct)} />
         <MetricCard real label="Win rate" value={pct(m.win_rate_pct)} hint={`${m.wins}W / ${m.losses}L of ${m.total_trades}`} />

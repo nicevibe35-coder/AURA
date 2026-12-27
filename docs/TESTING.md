@@ -35,5 +35,5 @@ node e2e\engine.e2e.js <path-to-a-candle.csv> <folder-for-screenshot>   # real-e
 - **Auth:** expired, wrong-key, wrong-audience, missing-subject, `alg: none` and unexpected-algorithm tokens are rejected.
 
 ## Not tested
-Windows itself (commands are standard but unrun), a hosted Supabase project (login and JWKS), the Twelve Data live API,
+The previous Windows run, a hosted Supabase project (login and JWKS), the Twelve Data live API, a live MT5 terminal,
 large real-world CSV files (a synthetic 200,000-candle backtest took about 1 second, measured once, not a benchmark), accessibility beyond basic labels, and anything involving real brokers (none exists).

@@ -56,7 +56,7 @@ export default function MarketsPage() {
 
   return (
     <>
-      <PageHeader title="Markets" description="Instruments available for research. Prices are generated sample values, not market quotes." actions={<SampleTag />} />
+      <PageHeader title="Market Explorer" description="Instruments available for local research. Solana support is structural only until verified SOLUSD candle data is supplied." actions={<SampleTag />} />
       <Card>
         <div className="mb-4 flex flex-wrap gap-2">
           <SearchInput label="Search instruments" placeholder="Search symbol or name" value={query} onChange={(e) => setQuery(e.target.value)} className="w-56" />

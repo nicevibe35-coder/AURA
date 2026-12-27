@@ -131,6 +131,6 @@ export function SectionTitle({ title, right }: { title: string; right?: ReactNod
   );
 }
 
-export function Notice({ tone = "info", children }: { tone?: Tone; children: ReactNode }) {
-  return <div className={clsx("rounded-[12px] border border-line px-4 py-3 text-[13px]", toneClass[tone])}>{children}</div>;
+export function Notice({ tone = "info", className, children }: { tone?: Tone; className?: string; children: ReactNode }) {
+  return <div className={clsx("rounded-[12px] border border-line px-4 py-3 text-[13px]", toneClass[tone], className)}>{children}</div>;
 }

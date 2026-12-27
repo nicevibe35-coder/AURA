@@ -38,6 +38,7 @@ MARKETS: dict[str, MarketSpec] = {
         MarketSpec("SPX500", "S&P 500", "Indices", 1, 1, 0.5, 0.2, 0.0, True),
         MarketSpec("BTCUSD", "Bitcoin / US Dollar", "Crypto", 1, 1, 30.0, 10.0, 0.0, False),
         MarketSpec("ETHUSD", "Ether / US Dollar", "Crypto", 2, 1, 2.0, 0.5, 0.0, False),
+        MarketSpec("SOLUSD", "Solana / US Dollar", "Crypto", 3, 1, 0.05, 0.01, 0.0, False),
     ]
 }
 
