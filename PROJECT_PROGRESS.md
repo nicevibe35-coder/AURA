@@ -21,6 +21,16 @@ Last updated: 26 December 2026
 - Existing Python and frontend test suites.
 - ESLint, TypeScript checking and Next.js build.
 - Local demo API behavior.
+- Gemini unit/provider-mapping tests and AI history endpoint tests.
+- MT5 package/terminal absence behavior and live endpoint smoke test.
+- 156 Python tests passed; 35 database tests skipped without a test database URL.
+- 18 frontend Vitest tests passed; ESLint and TypeScript passed; production build passed.
+
+## External verification status
+
+- Gemini key is not present in the inspected backend environment file, so no live Gemini request was made.
+- MetaTrader5 package is not available in the current Windows environment, and no MT5 terminal was available for a real connection test.
+- Supabase is not hosted/runtime-connected in this worktree.
 
 ## Not connected
 
