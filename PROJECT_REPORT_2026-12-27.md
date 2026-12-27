@@ -1,6 +1,7 @@
 # AURA Project Report
 
 **Report date:** 27 December 2026  
+**Verification date:** 27 December 2026 (Windows local run)
 **Project:** AURA algorithmic trading research platform  
 **Overall status:** Strong local research prototype; not a hosted SaaS product and not a live-trading system
 
@@ -129,7 +130,7 @@ The navigation contains:
 - MT5 Connection;
 - Settings.
 
-Only the real-engine workflows for data, strategies, backtesting, optimisation and paper trading are fully API-backed. Many overview, analytics, risk, history, watchlist and settings views use sample or browser-session data and reset when the browser state is cleared or the page is reloaded.
+The real-engine workflows for data, strategies, backtesting, optimisation and paper trading are API-backed. The AI Command Center is also API-backed, while the MT5 page reports live package/terminal status but does not place orders. Many overview, analytics, risk, history, watchlist and settings views use sample or browser-session data and reset when the browser state is cleared or the page is reloaded.
 
 ## 4. What is implemented
 
@@ -146,8 +147,8 @@ Only the real-engine workflows for data, strategies, backtesting, optimisation a
 | FastAPI routes | Implemented |
 | Demo and JWT authentication modes | Implemented |
 | Supabase login UI | Implemented in code, not live-tested |
-| Gemini backend integration | Implemented, requires API key |
-| MT5 read-only/status adapter | Implemented in code, package/terminal not verified |
+| Gemini backend integration | Implemented with structured responses and tests; live key/provider not verified |
+| MT5 read-only/status adapter | Implemented with package, terminal, quote and candle endpoints; live terminal not verified |
 | Next.js UI and real-engine screens | Implemented |
 | Supabase runtime repositories | Not implemented |
 | Live data feed | Not implemented |
@@ -158,16 +159,16 @@ Only the real-engine workflows for data, strategies, backtesting, optimisation a
 
 ## 5. Verified quality
 
-Repository documentation reports:
+Current Windows local verification:
 
-- **180 Python tests passed** in a Linux run with a local PostgreSQL 16 database;
-- **145 Python tests passed and 35 PostgreSQL tests skipped** without a test database;
-- **15 frontend Vitest tests passed**;
-- **ESLint, TypeScript and Next.js production build passed**;
-- **56/56 sample-browser checks**;
-- **17/17 real-engine browser checks**.
+- **156 Python tests passed** and **35 PostgreSQL-dependent tests skipped** because `AURA_TEST_PG_URL` was not configured;
+- **18 frontend Vitest tests passed** across 4 test files;
+- **ESLint passed**;
+- **TypeScript type-check passed**;
+- **Next.js production build passed** and generated **21 application routes**;
+- both suites pass with **2 Python warnings**: FastAPI/httpx `TestClient` deprecation and a short test HMAC key.
 
-These numbers are historical/documented evidence, not a claim that the current Windows machine has just re-run every check.
+Repository documentation also reports a prior Linux run with local PostgreSQL: **180 tests passed**. It reports 56/56 sample-browser checks and 17/17 real-engine browser checks, but those browser suites were not rerun in this Windows verification.
 
 Important tested behaviors include:
 
@@ -177,6 +178,8 @@ Important tested behaviors include:
 - cross-user API isolation;
 - PostgreSQL row-level security;
 - paper-trading replay behavior.
+- Gemini structured-output validation and provider failure mapping are covered by tests.
+- MT5 package and endpoint absence behavior is covered; it does not claim a live terminal connection.
 
 ## 6. Known risks and limitations
 
@@ -187,8 +190,8 @@ Important tested behaviors include:
 5. Many UI pages are sample/browser-session demonstrations.
 6. Twelve Data is an untested provider adapter.
 7. Hosted Supabase authentication and JWKS have not been verified against a live project.
-8. Gemini requires a real key and a live request to verify.
-9. MT5 requires official package support, an installed terminal and a broker account.
+8. Gemini is implemented and unit-tested, but a real key and live provider response have not been verified.
+9. MT5 status and read-only endpoints are implemented, but the package and terminal have not been live-verified in this environment.
 10. Costs and intrabar stop/target order assumptions may differ materially from a real broker.
 11. Backtests run inside one API request and have no progress, cancellation or background-worker support.
 12. Synthetic test data does not represent real market profitability.
@@ -256,6 +259,7 @@ Important tested behaviors include:
 
 #### MetaTrader 5
 
+- [ ] Confirm whether `MetaTrader5` is absent or present in the deployment environment.
 - [ ] Install a supported official Python package on Windows.
 - [ ] Install MetaTrader 5 and sign in to the terminal.
 - [ ] Set `MT5_TERMINAL_PATH` if required.
